@@ -1,0 +1,33 @@
+/* src/components/Footer.css */
+
+.footer {
+  width: 100%;
+  padding: 1.5rem 0; /* Vertical padding */
+  
+  background-color: var(--background-dark);
+  color: var(--text-secondary);
+  
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto; /* Center the container horizontally */
+  padding: 0 2rem; /* Add side padding */
+
+  /* Flexbox properties to center the content */
+  display: flex;
+  /* FIX: Changed to 'center' to horizontally center the copyright text */
+  justify-content: center; 
+  align-items: center;
+}
+
+.footer-copyright {
+  font-size: 0.9rem;
+  text-align: center; /* Ensures text itself is centered if it wraps */
+}
+
+/* 
+   The .footer-links styles and the specific mobile media query
+   have been removed as they are no longer necessary.
+*/

@@ -1,0 +1,57 @@
+# Dependency folders
+node_modules/
+.cache/
+
+# Build output
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS-generated files
+*.log
+*.tmp
+
+# Coverage reports
+coverage/
+
+# Misc
+*.bak
+*.swp
+*.swo
+
+# Lint and formatting
+.eslintcache
+.prettiercache
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Next.js specific (if using Next.js)
+.next/
+out/
+
+# Optional: Ignore everything inside public/uploads if you have uploads
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Optional: Ignore Firebase stuff if you use it
+.firebase/

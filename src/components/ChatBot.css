@@ -1,0 +1,160 @@
+/* src/components/ChatBot.css */
+
+/* Use CSS variables defined in your global index.css for perfect theme matching */
+.chatbot-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.chatbot-toggle {
+  /* THEME: Use the website's teal-to-blue gradient */
+  background: linear-gradient(45deg, var(--brand-teal), var(--brand-blue));
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: white;
+  cursor: pointer;
+  /* THEME: Shadow matches the brand colors */
+  box-shadow: 0 4px 15px rgba(0, 198, 192, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.chatbot-box {
+  background-color: #1a1a1d; /* Matches viewer card background */
+  color: var(--text-primary);
+  /* THEME: Border matches brand teal */
+  border: 1px solid var(--brand-teal);
+  border-radius: 1rem;
+  width: 350px;
+  height: 450px;
+  margin-bottom: 1rem;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  animation: popUp 0.3s ease-out;
+}
+
+.chatbot-header {
+  padding: 1rem;
+  /* THEME: Border matches brand teal */
+  border-bottom: 1px solid var(--brand-teal);
+  background-color: #222226;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  text-align: center;
+}
+
+.chatbot-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.chatbot-messages {
+  flex-grow: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* THEME: Custom scrollbar matches brand blue */
+.chatbot-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chatbot-messages::-webkit-scrollbar-track {
+  background: #1a1a1d;
+}
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background-color: var(--brand-blue);
+  border-radius: 10px;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 18px;
+  max-width: 80%;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message.bot {
+  background-color: #333338;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* THEME: User message bubble matches brand blue */
+.message.user {
+  background-color: var(--brand-blue);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chatbot-input-form {
+  display: flex;
+  padding: 0.75rem;
+  /* THEME: Border matches brand teal */
+  border-top: 1px solid var(--brand-teal);
+  background-color: #222226;
+}
+
+.chatbot-input {
+  flex-grow: 1;
+  border: none;
+  background-color: transparent;
+  color: white;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.chatbot-input:focus {
+  outline: none;
+}
+
+.chatbot-send-btn {
+  background: none;
+  border: none;
+  /* THEME: Icon color matches brand teal */
+  color: var(--brand-teal);
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+/* THEME: Hover uses brand teal */
+.chatbot-send-btn:hover {
+  color: white;
+  background-color: var(--brand-teal);
+}
+
+@keyframes popUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

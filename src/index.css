@@ -1,0 +1,62 @@
+/* src/index.css */
+
+/* --- 1. Global Reset & Variables --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background-dark: #0d1117;
+  --text-primary: #e6e6e6;
+  --text-secondary: #b0b8c4;
+  --brand-teal: #00c6c0;
+  --brand-blue: #4a90e2;
+}
+
+/* --- 2. The Bulletproof Full-Screen Layout --- */
+
+/* Establish a 100% height context from the top down */
+html, body, #root, .app-wrapper, .app-content {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  background-color: var(--background-dark);
+  color: var(--text-primary);
+  /* Prevent the entire page itself from scrolling */
+  overflow: hidden; 
+}
+
+/* 
+  Make the content container a vertical flexbox.
+  Its height is already set to 100% above.
+*/
+.app-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  This is the magic:
+  1. `flex: 1;` tells it to grow and take all available vertical space.
+  2. `overflow-y: auto;` allows ONLY this area to scroll if content on OTHER pages is too long.
+  3. `display: flex;` is crucial so child components (like your Home page) can use `height: 100%`.
+*/
+.main-content {
+  flex: 1;
+  overflow-y: auto; 
+  display: flex;
+}
+
+/* Optional: A polished scrollbar for pages that need it */
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+.main-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+.main-content::-webkit-scrollbar-thumb {
+  background-color: var(--brand-blue);
+  border-radius: 10px;
+}
